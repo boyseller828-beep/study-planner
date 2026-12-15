@@ -10,7 +10,10 @@ export default async function handler(req,res){
   const {question,subject="General",language="Kannada explanation + English exam answer"}=req.body||{};
   if(typeof question!=="string"||!question.trim()) return res.status(400).json({error:"Enter a question."});
   if(question.length>5000) return res.status(413).json({error:"Keep the question under 5,000 characters."});
-  const model=process.env.GEMINI_MODEL||"gemini-2.5-flash";
+  const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite")
+  .trim()
+  .replace(/^models\//, "")
+  .replace(/^["']|["']$/g, "");
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:`${SYSTEM}\\nSubject: ${subject}\\nResponse style: ${language}\\nQuestion: ${question.trim()}`}]}],generationConfig:{temperature:.5,maxOutputTokens:1800}})});
   const data=await r.json();
   if(!r.ok) return res.status(r.status).json({error:data?.error?.message||"Gemini request failed"});
