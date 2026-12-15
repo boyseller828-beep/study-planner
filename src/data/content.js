@@ -1,0 +1,15 @@
+export const subjects=[
+{id:"physics",name:"Physics",icon:"⚡",chapters:["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]},
+{id:"chemistry",name:"Chemistry",icon:"🧪",chapters:["Solutions","Electrochemistry","Chemical Kinetics","The d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules"]},
+{id:"mathematics",name:"Mathematics",icon:"📐",chapters:["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"]},
+{id:"biology",name:"Biology",icon:"🧬",chapters:["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology: Principles and Processes","Biotechnology and its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation"]}];
+export const resources={
+"Current Electricity":{formulas:["I = Q/t","V = IR","R = ρl/A","P = VI = I²R = V²/R"],topics:["Electric current","Ohm's law","Resistance and resistivity","Series and parallel combinations","Kirchhoff's rules"]},
+"Electrochemistry":{formulas:["G = 1/R","κ = G × cell constant","Ecell = Ecathode − Eanode","ΔG = −nFEcell"],topics:["Conductance","Electrochemical cells","Nernst equation","Electrolysis","Batteries and fuel cells"]},
+"Chemical Kinetics":{formulas:["Rate = −Δ[R]/Δt","First order: k = (2.303/t) log(a/(a−x))","t½ = 0.693/k","Arrhenius: k = Ae^(−Ea/RT)"],topics:["Rate of reaction","Rate law","Order and molecularity","Integrated rate equations","Activation energy"]},
+"Matrices":{formulas:["(AB)ᵀ = BᵀAᵀ","A·A⁻¹ = I","|AB| = |A||B|"],topics:["Types of matrices","Matrix operations","Transpose","Inverse","Linear equations"]},
+"Probability":{formulas:["P(A') = 1 − P(A)","P(A∪B)=P(A)+P(B)−P(A∩B)","P(A|B)=P(A∩B)/P(B)"],topics:["Conditional probability","Multiplication theorem","Independent events","Bayes' theorem"]},
+"Human Health and Disease":{topics:["Infectious diseases","Immune system","Antibodies","Vaccination","AIDS and cancer","Drug and alcohol abuse"]},
+"Molecular Basis of Inheritance":{topics:["DNA structure","DNA replication","Transcription","Genetic code","Translation","Lac operon","Human genome project"]}
+};
+export const youtube=(subject,chapter)=>`https://www.youtube.com/results?search_query=${encodeURIComponent(`NCERT ${subject} class 12 ${chapter} explanation`)}`;
